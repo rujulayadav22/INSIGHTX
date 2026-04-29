@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@keyframes ticker {
+  0% {
+    transform: translateX(2);
+  }
+  100% {
+    transform: translateX(-30%);
+  }
+}
+
+.animate-ticker {
+  animation: ticker 15s linear infinite; 
+  width: max-content;
+}
