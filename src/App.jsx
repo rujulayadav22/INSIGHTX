@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Sidebar from './components/Sidebar';
 import MarketChart from './components/MarketChart';
-import MarketSummaryPage from './components/MarketSummaryPage'; // ✅ correct path
+import MarketSummaryPage from './components/MarketSummaryPage'; 
+import IndexDetailPage from './components/IndexDetailPage';
 
 const AuthModal = ({ isOpen, onClose, onLogin }) => {
   if (!isOpen) return null;
@@ -33,21 +34,6 @@ const AuthModal = ({ isOpen, onClose, onLogin }) => {
     </div>
   );
 };
-
-const MajorIndices = () => (
-  <div className="bg-[#111827] border border-gray-800 rounded-2xl p-6 h-full">
-    <h3 className="text-white font-bold mb-6 uppercase text-xs tracking-widest text-slate-500">
-      Major indices
-    </h3>
-    <div className="space-y-6">
-      {["S&P 500", "Nasdaq 100", "Sensex", "FTSE 100"].map((item) => (
-        <div key={item} className="text-white font-mono text-sm">
-          {item}
-        </div>
-      ))}
-    </div>
-  </div>
-);
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -98,18 +84,17 @@ function App() {
             <Route
               path="/"
               element={
-                <div className="grid grid-cols-12 gap-6 items-stretch">
-                  <div className="col-span-12 lg:col-span-8">
-                    <MarketChart hideHeader={false} />
-                  </div>
-                  <div className="col-span-12 lg:col-span-4">
-                    <MajorIndices />
-                  </div>
+                <div className="w-full">
+                  <MarketChart hideHeader={false} />
                 </div>
               }
             />
 
             <Route path="/market-summary" element={<MarketSummaryPage />} />
+            
+            {/* Catch-all route for index details (Sensex, S&P 500, etc.) */}
+            <Route path="/market-summary/:indexCode" element={<IndexDetailPage />} />
+            
           </Routes>
         </div>
       </main>
